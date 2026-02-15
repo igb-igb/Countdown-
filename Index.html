@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Countdown to Feb 25, 2026 — 5:00 PM ET</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #1f2937, #020617);
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .card {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 34px 28px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+      text-align: center;
+      max-width: 520px;
+      width: 92%;
+    }
+    h1 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 14px;
+      color: #e2e8f0;
+    }
+    .meta {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+    .time {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .unit {
+      background: #020617;
+      border-radius: 14px;
+      padding: 14px 8px;
+      border: 1px solid rgba(148,163,184,0.12);
+    }
+    .number {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #94a3b8;
+      margin-top: 6px;
+    }
+    .row {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    code {
+      background: rgba(148,163,184,0.12);
+      padding: 2px 6px;
+      border-radius: 8px;
+      color: #e2e8f0;
+    }
+    .noscript {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #fbbf24;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Countdown to Feb 25, 2026 — 5:00 PM ET</h1>
+    <div class="meta">
+      Target: <code>2026-02-25 5:00 PM</code> (US/Eastern)<br>
+      Live updates require JavaScript (some previewers disable it).
+    </div>
+
+    <div class="time" aria-label="Countdown">
+      <div class="unit"><div id="days" class="number">10</div><div class="label">Days</div></div>
+      <div class="unit"><div id="hours" class="number">06</div><div class="label">Hours</div></div>
+      <div class="unit"><div id="minutes" class="number">32</div><div class="label">Minutes</div></div>
+      <div class="unit"><div id="seconds" class="number">12</div><div class="label">Seconds</div></div>
+    </div>
+
+    <div class="row">
+      <div>Now (your device): <code id="nowLocal">—</code></div>
+      <div>Target (ET): <code id="targetET">—</code></div>
+    </div>
+
+    <noscript>
+      <div class="noscript">
+        JavaScript is disabled here, so this page can only show a static snapshot.
+        Open it in a normal browser to see the live countdown.
+      </div>
+    </noscript>
+  </div>
+
+<script>
+  // Target: Feb 25, 2026 5:00 PM US/Eastern.
+  // Feb 25 is in standard time (EST = UTC-5), so 5:00 PM ET = 22:00 UTC.
+  const targetUtc = new Date("2026-02-25T22:00:00Z");
+
+  function fmt(d) {
+    return d.toLocaleString(undefined, {
+      year: "numeric", month: "short", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit"
+    });
+  }
+
+  function updateCountdown() {
+    const now = new Date();
+    let diffMs = targetUtc - now;
+    if (diffMs < 0) diffMs = 0;
+
+    const totalSeconds = Math.floor(diffMs / 1000);
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    const elDays = document.getElementById("days");
+    const elHours = document.getElementById("hours");
+    const elMinutes = document.getElementById("minutes");
+    const elSeconds = document.getElementById("seconds");
+
+    if (elDays) elDays.textContent = days;
+    if (elHours) elHours.textContent = String(hours).padStart(2, "0");
+    if (elMinutes) elMinutes.textContent = String(minutes).padStart(2, "0");
+    if (elSeconds) elSeconds.textContent = String(seconds).padStart(2, "0");
+
+    const nowLocal = document.getElementById("nowLocal");
+    if (nowLocal) nowLocal.textContent = fmt(now);
+
+    // Show target in ET (best-effort: format as America/New_York if supported)
+    const targetET = document.getElementById("targetET");
+    if (targetET) {
+      try {
+        targetET.textContent = targetUtc.toLocaleString(undefined, {
+          timeZone: "America/New_York",
+          year: "numeric", month: "short", day: "2-digit",
+          hour: "2-digit", minute: "2-digit", second: "2-digit"
+        });
+      } catch (e) {
+        targetET.textContent = targetUtc.toUTCString() + " (UTC)";
+      }
+    }
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
